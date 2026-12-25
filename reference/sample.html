@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>岛岸印社 · 旅行版画</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #24342e;
+      font: 15px system-ui;
+      background: #faf9f5;
+    }
+    main {
+      width: min(94%, 1120px);
+      margin: 34px auto;
+    }
+    header,
+    .row,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid #bdbeb6;
+      font:
+        600 21px "Songti SC",
+        serif;
+    }
+    .logo {
+      font:
+        600 12px "Helvetica Neue",
+        sans-serif;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font:
+        600 clamp(32px, 5vw, 58px) "Songti SC",
+        serif;
+      letter-spacing: -1px;
+      margin: 38px 0 12px;
+    }
+    p {
+      margin: 0;
+      color: #626a61;
+      line-height: 1.75;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1fr 285px;
+      gap: 40px;
+      margin-top: 32px;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      box-shadow: 0 6px 9px #12321a13;
+    }
+    h2 {
+      font-weight: 500;
+      font-size: 19px;
+      margin: 16px 0 3px;
+    }
+    aside {
+      padding-left: 25px;
+      border-left: 1px solid #d1d3cb;
+    }
+    aside h2 {
+      margin-top: 0;
+      font-weight: 600;
+    }
+    .bar {
+      margin-top: 14px;
+    }
+    button {
+      border: 1px solid #b8bdb4;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      border-radius: 6px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    button:last-child {
+      background: #184939;
+      color: white;
+      border-color: #184939;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    button:focus-visible {
+      outline: 3px solid #d56736;
+      outline-offset: 2px;
+    }
+    .row {
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .item {
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #d1d3cb;
+      margin: 17px 0;
+    }
+    small {
+      color: #696d67;
+      font-size: 13px;
+    }
+    .total {
+      font-weight: 600;
+      font-size: 20px;
+    }
+    #note {
+      margin: 12px 0;
+      color: #aa4627;
+      font-size: 14px;
+    }
+    #reset {
+      background: none;
+      color: #335747;
+      border: none;
+      padding: 0;
+      text-decoration: underline;
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        padding: 22px 0 0;
+        border: 0;
+        border-top: 1px solid #bdbeb6;
+      }
+    }
+    @media (max-width: 600px) {
+      main {
+        width: 90%;
+        margin: 20px auto;
+      }
+      header {
+        font-size: 18px;
+      }
+      h1 {
+        margin-top: 24px;
+      }
+      .products {
+        display: flex;
+        flex-direction: column;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 105px 1fr;
+        column-gap: 23px;
+        align-items: center;
+      }
+      canvas {
+        grid-row: 1/4;
+      }
+      h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+      .bar {
+        margin-top: 2px;
+        justify-content: flex-start;
+        gap: 22px;
+      }
+      button {
+        min-height: 36px;
+        min-width: 36px;
+      }
+      section {
+        margin-top: 20px;
+        gap: 22px;
+      }
+      aside {
+        padding-top: 14px;
+      }
+    }
+    .bag-link {
+      background: #164838;
+      color: white;
+      font: 600 14px system-ui;
+      border-radius: 24px;
+      padding: 9px 16px;
+      text-decoration: none;
+    }
+    .bag-link:focus-visible { outline: 3px solid #c0562c; outline-offset: 3px; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo { padding-left: 12px; border-left: 1px solid #b9bfb4; }
+    aside {
+      border: none;
+      border-radius: 12px;
+      background: #eeefe7;
+      padding: 20px;
+      align-self: start;
+    }
+    aside .row:first-child { margin-top: 0; }
+    #note { margin: 14px 0 0; color: #226044; }
+    #note:empty { margin: 0; }
+    .bar { gap: 10px; }
+    .bar button { width: 42px; height: 42px; font-size: 19px; }
+    .bar span { font-variant-numeric: tabular-nums; }
+    .bar button:disabled { opacity: .56; }
+    .total { border-top: 1px solid #bfcabf; padding-top: 16px; }
+    #progress { height: 5px; background: #d4dcd0; border-radius: 4px; }
+    #progress div { height: 100%; border-radius: inherit; background: #24735b; }
+    @media (max-width: 600px) {
+      .logo { display: none; }
+      .bar { gap: 18px; }
+      header { padding-bottom: 12px; }
+      article { column-gap: 18px; grid-template-columns: min(27vw, 105px) 1fr; }
+      .bag-link { font-size: 13px; padding: 9px 12px; }
+      .products { gap: 15px; }
+      .bar button { width: 44px; height: 44px; }
+      h1 { margin: 16px 0 4px; }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="brand">岛岸印社<span class="logo">ISLE PRINTS</span></div>
+      <a href="#bag" class="bag-link">购物袋</a>
+    </header>
+    <h1>三站海岸线</h1>
+    <p>
+      A4 旅行版画 · 任意两张减 ¥20，每单一次。优惠后满 ¥120 包邮，未满运费 ¥8。
+    </p>
+    <section>
+      <div class="products"></div>
+      <aside id="bag" tabindex="-1" aria-label="购物袋明细">
+        <div class="row">
+          <h2>购物袋</h2>
+          <button id="reset">清空</button>
+        </div>
+        <div id="lines"></div>
+        <hr />
+        <div id="bill" aria-live="polite"></div>
+        <div id="progress" aria-hidden="true"><div></div></div>
+        <p id="note"></p>
+      </aside>
+    </section>
+  </main>
+  <script>
+    const catalog = [
+      ["日出岬", 6800, 2],
+      ["泊舟湾", 7200, 2],
+      ["暮色屿", 5800, 1],
+    ];
+    const counts = [0, 0, 0];
+    function quote(q) {
+      const items = q.reduce((s, n) => s + n, 0);
+      const subtotal = q.reduce((s, n, i) => s + n * catalog[i][1], 0);
+      const discount = items >= 2 ? 2000 : 0;
+      const goods = subtotal - discount;
+      const shipping = items && goods < 12000 ? 800 : 0;
+      return { items, subtotal, discount, shipping, pay: goods + shipping };
+    }
+    function drawPrint(canvas, i) {
+      const ctx = canvas.getContext("2d");
+      const palettes = [
+        ["#f4cd81", "#e94d2c", "#a63520", "#162f35", "#264c4c"],
+        ["#b0cfc8", "#f5f1d4", "#497d71", "#193846", "#225864"],
+        ["#eeab92", "#fbe5be", "#a34c48", "#3a3048", "#61364b"],
+      ];
+      const [sky, sun, back, front, water] = palettes[i];
+      const rect = (x, y, w, h, c) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(x, y, w, h);
+      };
+      const shape = (points, c) => {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        for (const [x, y] of points) ctx.lineTo(x, y);
+        ctx.closePath();
+        ctx.fill();
+      };
+      rect(0, 0, 500, 692, "#f5efe3");
+      rect(21, 21, 458, 563, sky);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(21, 21, 458, 563);
+      ctx.clip();
+      const x = [328, 156, 269][i];
+      ctx.fillStyle = sun;
+      ctx.beginPath();
+      ctx.arc(x, [198, 169, 294][i], [94, 83, 134][i], 0, 2 * Math.PI);
+      ctx.fill();
+      rect(0, 374, 500, 230, water);
+      for (let k = 0; k < 90; k++) {
+        const w = 5 + ((k * 47) % 61);
+        rect((k * 211) % 490, 378 + ((k * 29) % 204), w, 1.7, sky + "80");
+      }
+      if (i === 0) {
+        shape(
+          [
+            [0, 110],
+            [85, 145],
+            [121, 225],
+            [164, 239],
+            [204, 338],
+            [322, 398],
+            [0, 403],
+          ],
+          back,
+        );
+        shape(
+          [
+            [0, 214],
+            [57, 252],
+            [123, 371],
+            [156, 388],
+            [265, 525],
+            [470, 590],
+            [0, 590],
+          ],
+          front,
+        );
+        rect(85, 84, 17, 91, front);
+        rect(80, 70, 27, 18, front);
+        rect(85, 74, 16, 9, sun);
+      }
+      if (i === 1) {
+        shape(
+          [
+            [0, 222],
+            [103, 315],
+            [234, 358],
+            [268, 376],
+            [0, 376],
+          ],
+          back,
+        );
+        shape(
+          [
+            [510, 155],
+            [417, 260],
+            [381, 287],
+            [357, 341],
+            [286, 375],
+            [510, 375],
+          ],
+          front,
+        );
+        shape(
+          [
+            [240, 239],
+            [240, 425],
+            [153, 425],
+          ],
+          sun,
+        );
+        shape(
+          [
+            [250, 305],
+            [250, 425],
+            [319, 425],
+          ],
+          sky,
+        );
+        shape(
+          [
+            [139, 434],
+            [330, 434],
+            [293, 460],
+            [169, 460],
+          ],
+          front,
+        );
+      }
+      if (i === 2) {
+        shape(
+          [
+            [500, 181],
+            [422, 232],
+            [341, 326],
+            [295, 334],
+            [203, 378],
+            [500, 378],
+          ],
+          back,
+        );
+        shape(
+          [
+            [0, 171],
+            [67, 196],
+            [83, 252],
+            [109, 272],
+            [158, 336],
+            [238, 383],
+            [0, 386],
+          ],
+          front,
+        );
+        shape(
+          [
+            [506, 410],
+            [412, 462],
+            [371, 519],
+            [164, 582],
+            [500, 604],
+          ],
+          front,
+        );
+      }
+      ctx.restore();
+      ctx.font = "600 24px Helvetica, sans-serif";
+      ctx.fillStyle = front;
+      ctx.fillText(["CAPE AT DAWN", "THE ANCHORAGE", "AFTERGLOW"][i], 24, 640);
+      ctx.font = "18px Helvetica, sans-serif";
+      ctx.fillText("0" + (i + 1), 445, 640);
+    }
+    const money = (n) => "¥" + n / 100;
+    for (const [i, [name, price, stock]] of catalog.entries()) {
+      const card = document.createElement("article");
+      card.innerHTML =
+        '<canvas width="500" height="692" role="img" aria-label="' +
+        name +
+        '版画"></canvas><h2>' +
+        name +
+        "</h2><small>" +
+        money(price) +
+        "　限购 " +
+        stock +
+        ' 张</small><div class="bar"><button aria-label="减少' +
+        name +
+        '">−</button><span></span><button aria-label="增加' +
+        name +
+        '">+</button></div>';
+      drawPrint(card.querySelector("canvas"), i);
+      document.querySelector(".products").append(card);
+      card.querySelectorAll("button").forEach(
+        (btn, index) =>
+          (btn.onclick = () => {
+            counts[i] = Math.min(
+              stock,
+              Math.max(0, counts[i] + (index ? 1 : -1)),
+            );
+            render();
+          }),
+      );
+    }
+    function render() {
+      document.querySelectorAll("article").forEach((card, i) => {
+        const buttons = card.querySelectorAll("button");
+        buttons[0].disabled = counts[i] === 0;
+        buttons[1].disabled = counts[i] === catalog[i][2];
+        card.querySelector("span").textContent = counts[i];
+      });
+      const { items, subtotal, discount, shipping, pay } = quote(counts);
+      document.querySelector("#lines").innerHTML =
+        counts
+          .map((n, i) =>
+            n
+              ? '<div class="item row">' +
+                catalog[i][0] +
+                " × " +
+                n +
+                "<span>" +
+                money(n * catalog[i][1]) +
+                "</span></div>"
+              : "",
+          )
+          .join("") || "<p>还没选版画</p>";
+      document.querySelector("#bill").innerHTML = [
+        ["商品小计", money(subtotal)],
+        ["两张优惠", discount ? "−" + money(discount) : "¥0"],
+        ["运费", shipping ? money(shipping) : items ? "包邮" : "¥0"],
+        ["合计", money(pay)],
+      ]
+        .map(
+          ([label, value], i) =>
+            '<div class="row ' +
+            (i === 3 ? "total" : "") +
+            '">' +
+            label +
+            "<span>" +
+            value +
+            "</span></div>",
+        )
+        .join("");
+      document.querySelector(".bag-link").textContent =
+        "购物袋 · " + items + " 张 · " + money(pay);
+      document.querySelector("#progress div").style.width =
+        Math.min(100, (subtotal - discount) / 120) + "%";
+      document.querySelector("#note").textContent = shipping
+        ? "优惠后还差 " + money(12000 - subtotal + discount) + " 包邮"
+        : items ? "已享包邮，已减 ¥20" : "";
+      document.querySelector("#reset").disabled = !items;
+    }
+    document.querySelector("#reset").onclick = () => {
+      counts.fill(0);
+      render();
+    };
+    render();
+  </script>
+</html>

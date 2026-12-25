@@ -1,0 +1,30 @@
+[
+  {
+    "engine": "chromium",
+    "rule": "subtotal < 12000",
+    "second": "暮色屿",
+    "original": "¥114",
+    "changed": "¥106"
+  },
+  {
+    "engine": "chromium",
+    "rule": "goods <= 12000",
+    "second": "泊舟湾",
+    "original": "¥120",
+    "changed": "¥128"
+  },
+  {
+    "engine": "webkit",
+    "rule": "subtotal < 12000",
+    "second": "暮色屿",
+    "original": "¥114",
+    "changed": "¥106"
+  },
+  {
+    "engine": "webkit",
+    "rule": "goods <= 12000",
+    "second": "泊舟湾",
+    "original": "¥120",
+    "changed": "¥128"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "currency": "CNY",
+  "products": [
+    {
+      "sku": "A",
+      "name": "日出岬",
+      "priceFen": 6800,
+      "limit": 2,
+      "art": "A.png"
+    },
+    {
+      "sku": "B",
+      "name": "泊舟湾",
+      "priceFen": 7200,
+      "limit": 2,
+      "art": "B.png"
+    },
+    {
+      "sku": "C",
+      "name": "暮色屿",
+      "priceFen": 5800,
+      "limit": 1,
+      "art": "C.png"
+    }
+  ],
+  "offer": {
+    "minQuantity": 2,
+    "discountFen": 2000,
+    "maxUsesPerBag": 1,
+    "freeShippingAfterDiscountFen": 12000,
+    "shippingFen": 800,
+    "emptyShippingFen": 0
+  }
+}
